@@ -312,6 +312,17 @@ Este PR no implementa E2E ni CI; solo deja documentados los comportamientos que 
 
 ## Semana 9
 
+### Marco Antonio Aguilar Castillo — Integrante 1 · Semana 13
+
+- **Matrícula y rama:** 3523110229; `wee13-Marco`.
+- **Commit SHA evaluado:** pendiente de fijar después del commit de integración.
+- **Contribución concreta:** creé el manifiesto de release [`docs/release-manifest.json`](../docs/release-manifest.json) y la trazabilidad de aceptación [`docs/acceptance.md`](../docs/acceptance.md). El manifiesto identifica componentes acumulados, flujo crítico, uso exclusivo de datos sintéticos, comandos de verificación y límites conocidos.
+- **Decisión técnica que puedo explicar:** separé los artefactos ya existentes de los resultados todavía pendientes. Un documento puede existir sin demostrar que el comportamiento pasa; por eso aceptación conserva estados pendientes hasta ejecutar el build, las pruebas, el E2E y CI sobre el mismo SHA.
+- **Prueba ejecutada y resultado real:** `node -e "JSON.parse(require('fs').readFileSync('docs/release-manifest.json','utf8'))"` confirmó JSON válido; `npm ci` completó; `npm test` pasó todas las suites; `npm run build` creó el build de producción sin errores; `make verify` terminó con `Verificación técnica: pass`.
+- **Limitación o fallo diagnosticado:** el flujo crítico y los estados Pendiente no sustituyen una ejecución real de Playwright ni CI. El simulacro y el runbook siguen pendientes para sus responsables; no los doy por implementados.
+- **Cambio que podría defender o modificar en vivo:** puedo explicar cada componente integrado, ajustar criterios sin inflar resultados y relacionar cada afirmación con un comando o archivo inspeccionable.
+- Uso declarado de IA: utilicé GitHub Copilot para análisis de requisitos y redacción inicial de los artefactos. Revisé manualmente los documentos, validé el JSON y no atribuí verificaciones no ejecutadas.
+
 ### Marco Antonio Aguilar Castillo — Integrante 1
 
 - **Matrícula y rama:** 3523110229; `week9-marco`.
