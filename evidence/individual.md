@@ -315,7 +315,7 @@ Este PR no implementa E2E ni CI; solo deja documentados los comportamientos que 
 ### Marco Antonio Aguilar Castillo — Integrante 1 · Semana 13
 
 - **Matrícula y rama:** 3523110229; `wee13-Marco`.
-- **Commit SHA evaluado:** pendiente de fijar después del commit de integración.
+- **Commit SHA de implementación:** `5960797f457cf172310e86a1147d9774d910452f`.
 - **Contribución concreta:** creé el manifiesto de release [`docs/release-manifest.json`](../docs/release-manifest.json) y la trazabilidad de aceptación [`docs/acceptance.md`](../docs/acceptance.md). El manifiesto identifica componentes acumulados, flujo crítico, uso exclusivo de datos sintéticos, comandos de verificación y límites conocidos.
 - **Decisión técnica que puedo explicar:** separé los artefactos ya existentes de los resultados todavía pendientes. Un documento puede existir sin demostrar que el comportamiento pasa; por eso aceptación conserva estados pendientes hasta ejecutar el build, las pruebas, el E2E y CI sobre el mismo SHA.
 - **Prueba ejecutada y resultado real:** `node -e "JSON.parse(require('fs').readFileSync('docs/release-manifest.json','utf8'))"` confirmó JSON válido; `npm ci` completó; `npm test` pasó todas las suites; `npm run build` creó el build de producción sin errores; `make verify` terminó con `Verificación técnica: pass`.

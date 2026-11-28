@@ -3,7 +3,7 @@
 - Estudiante: Marco Antonio Aguilar Castillo
 - Matrícula: 3523110229
 - Rama: `wee13-Marco`
-- Commit SHA evaluado: se fijará al completar el commit de integración.
+- Commit SHA de implementación evaluado: `5960797f457cf172310e86a1147d9774d910452f`.
 - Contribución concreta: creé `docs/release-manifest.json` con componentes integrados, flujo crítico, datos sintéticos, verificación y límites; y `docs/acceptance.md` con criterios AC-01 a AC-04 y trazabilidad requisito-evidencia.
 - Decisión técnica que puedo explicar: el manifiesto describe un estado candidato sin afirmar aprobación técnica. Los criterios pendientes usan "pendiente de ejecución" y enlazan las pruebas reales existentes; esto evita confundir presencia de archivos con comportamiento aprobado.
 - Prueba que ejecuté y resultado: validé el JSON de `docs/release-manifest.json` con `node -e "JSON.parse(...)"`; la salida confirmó `release-manifest.json: JSON válido`. `npm ci` terminó correctamente. `npm test` pasó todas las suites. `npm run build` creó el build de producción sin errores. `make verify` terminó con `Verificación técnica: pass`.

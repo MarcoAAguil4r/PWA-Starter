@@ -5,6 +5,7 @@
     "name": "PWA de inspecciones de laboratorio",
     "candidate": "week-13-candidate",
     "baseCommitSha": "341cdf5708a3422d5fce97320bb2e9b730e797ed",
+    "implementationCommitSha": "5960797f457cf172310e86a1147d9774d910452f",
     "status": "candidate",
     "dataClassification": "synthetic-only"
   },
