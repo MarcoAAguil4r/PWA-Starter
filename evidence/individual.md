@@ -364,3 +364,15 @@ Este PR no implementa E2E ni CI; solo deja documentados los comportamientos que 
 - **SHA:** 0e173da676a5a826dd09702f999039de0d04e745.
 - **Uso de IA:** Codex apoyó inspección, implementación y redacción. David comunicó los resultados manuales y debe validar esta evidencia antes de entregarla.
 
+## Semana 13
+
+### David Aguilar Rodríguez — Integrante 2
+
+- **Rama y SHA evaluado:** `week-13/incident-runbook-david`; `3b41a8b48031fbc6ee0bff58e47a24fc9e58bc62`.
+- **Contribución concreta:** documenté el simulacro de incidente en `docs/incident-drill.md` y el procedimiento operativo/diagnóstico en `docs/runbook.md`.
+- **Decisión técnica que puedo explicar:** antes de limpiar datos del navegador se identifican y protegen las capturas `pending` y sus claves idempotentes en IndexedDB; el informe diferencia contrato de código de comportamiento realmente ejecutado.
+- **Prueba ejecutada y resultado:** después de confirmar `git rev-parse HEAD` = `3b41a8b48031fbc6ee0bff58e47a24fc9e58bc62`, ejecuté manualmente `npm.cmd run test:e2e` en Windows PowerShell. **Ejecuté personalmente `npm.cmd run test:e2e` desde PowerShell y observé el resultado `2 passed (14.3s)`.** El build terminó correctamente; Playwright, con un worker, informó el flujo offline/idempotencia en 4.1 s y cámara denegada en 1.7 s. El intento previo queda como antecedente histórico con código 1: `EPERM: operation not permitted, mkdir 'D:\\PWA\\PWA-Starter\\.next\\static\\chunks'`; causa no determinada.
+- **Resultado y limitación:** se aprobaron en el E2E aislado la captura `pending` con cola, persistencia tras recarga offline, recuperación automática a `synced`, cola vacía y una sola operación remota. La acción manual se usó únicamente después de recuperar para verificar idempotencia. `5960797f457cf172310e86a1147d9774d910452f` identifica la implementación de Marco y `3b41a8b48031fbc6ee0bff58e47a24fc9e58bc62` la PWA evaluada. El check público faltaba en el checkout evaluado y corresponde a Dulce según el plan; el SHA final de la release queda para la integración del equipo. No constituye aceptación final de la release ni prueba de despliegue.
+- **Cambio que puedo defender en vivo:** puedo recorrer la recuperación automática por `online`, la alternativa manual **Sincronizar pendientes**, y el diagnóstico de service worker, caché e IndexedDB.
+- **Uso de IA:** utilicé Codex para inspección, ejecución y redacción; revisé el contenido y los resultados. La revisión final de los documentos queda a mi cargo.
+
