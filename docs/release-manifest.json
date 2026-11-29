@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "assignment": "w13-integrated-release",
+  "release": {
+    "name": "PWA de inspecciones de laboratorio",
+    "candidate": "week-13-candidate",
+    "baseCommitSha": "341cdf5708a3422d5fce97320bb2e9b730e797ed",
+    "implementationCommitSha": "5960797f457cf172310e86a1147d9774d910452f",
+    "status": "candidate",
+    "dataClassification": "synthetic-only"
+  },
+  "runtime": {
+    "node": ">=22.18.0",
+    "npm": ">=10.0.0",
+    "framework": "Next.js 14.2.35",
+    "ui": "React 18.3.1"
+  },
+  "integratedComponents": [
+    {
+      "id": "shell-manifest",
+      "evidence": [
+        "src/app/layout.tsx",
+        "src/app/manifest.ts",
+        "src/components/app-shell.tsx",
+        "tests/manifest.spec.mjs"
+      ]
+    },
+    {
+      "id": "offline-service-worker",
+      "evidence": [
+        "public/sw.js",
+        "src/components/service-worker-registration.tsx",
+        "tests/service-worker.spec.ts",
+        "tests/offline.spec.ts"
+      ]
+    },
+    {
+      "id": "rendering-ssr-csr",
+      "evidence": [
+        "src/app/inspecciones/page.tsx",
+        "src/app/inspecciones/[id]/page.tsx",
+        "docs/rendering-decision.md",
+        "tests/rendering.spec.ts"
+      ]
+    },
+    {
+      "id": "offline-capture-sync",
+      "evidence": [
+        "src/lib/storage/",
+        "src/lib/sync/",
+        "src/app/api/inspecciones/sync/",
+        "tests/sync.spec.ts",
+        "tests/integration/offline-sync.spec.ts"
+      ]
+    },
+    {
+      "id": "device-capabilities",
+      "evidence": [
+        "src/lib/device/",
+        "src/lib/notifications/",
+        "tests/capabilities.spec.ts",
+        "tests/camera-cancellation.spec.mjs"
+      ]
+    },
+    {
+      "id": "security-privacy",
+      "evidence": [
+        "docs/threat-model.md",
+        "docs/privacy-data-inventory.md",
+        "src/lib/security/",
+        "tests/security.spec.ts"
+      ]
+    }
+  ],
+  "criticalPath": [
+    "Abrir /inspecciones",
+    "Capturar una inspeccion sintetica valida",
+    "Persistir el registro y la operacion en IndexedDB",
+    "Recargar durante una interrupcion controlada",
+    "Recuperar conectividad",
+    "Sincronizar una sola operacion idempotente",
+    "Confirmar que el registro queda synced"
+  ],
+  "syntheticDataOnly": {
+    "enforcedBy": [
+      "docs/privacy-data-inventory.md",
+      "src/lib/data/",
+      "tests/",
+      "public-tests/check.sh"
+    ],
+    "excluded": [
+      "real student or employee data",
+      "credentials",
+      "tokens",
+      "private API configuration",
+      "real laboratory inventory"
+    ]
+  },
+  "verification": {
+    "cleanInstall": "npm ci",
+    "test": "npm test",
+    "build": "npm run build",
+    "endToEnd": "npm run test:e2e",
+    "equivalentVerification": "make verify",
+    "publicCheck": "bash \"docs/semana 13/public-tests/check.sh\""
+  },
+  "releaseArtifacts": [
+    "docs/release-manifest.json",
+    "docs/acceptance.md",
+    "docs/incident-drill.md",
+    "docs/runbook.md",
+    "tests/e2e/",
+    "README.md",
+    "evidence/individual.md"
+  ],
+  "limitations": [
+    "The synthetic sync server retains state only for the lifetime of the Next.js process.",
+    "No production authentication or authorization is implemented.",
+    "IndexedDB is not encrypted and is not a secret store.",
+    "HTTP render measurements do not replace browser Core Web Vitals.",
+    "Public checks verify structure and reproducibility, not institutional deployment."
+  ],
+  "acceptanceEvidence": "docs/acceptance.md"
+}
