@@ -180,3 +180,21 @@ bash "docs/semana 9/public-tests/check.sh"
 ```
 
 `make verify` ejecuta la verificación estructural, la suite, el build, las comprobaciones públicas de Semanas 5, 6 y 9, y la medición de renderizado. La comprobación pública de Semana 9 usa una búsqueda global de términos relacionados con credenciales; sus coincidencias deben revisarse como posibles comentarios, documentación o fixtures sintéticos, nunca tratarse automáticamente como credenciales reales.
+
+### Semana 13: Release candidata integrada
+
+Esta semana integra el manifiesto de release, la aceptación, el simulacro de incidente, el runbook y la suite E2E del flujo crítico.
+
+#### Requisitos de entorno
+- Node.js 22.18 o posterior
+- npm 10 o posterior
+- En Windows no se requiere Make ni Bash
+
+#### Instalación limpia y verificación
+
+```bash
+npm ci
+npm test
+npm run build
+npm run test:e2e
+npm run verify
