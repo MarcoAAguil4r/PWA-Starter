@@ -380,7 +380,7 @@ Este PR no implementa E2E ni CI; solo deja documentados los comportamientos que 
 ### Dulce Acevedo Miguel - Integrante 3
 
 - **Matrícula:** `3523110484`.
-- **Rama y SHA evaluado:** `semana-13/dulce-e2e-ci` (se actualizará con el commit final de esta integración).
+- **Rama y SHA evaluado:** `semana-13/dulce-e2e-ci` - `a773171a3d71019eebac35c83eb7f80b26ca2591`.
 - **Contribución concreta:** integré el paquete oficial de Semana 13 (workflow de GitHub Actions, check público, evaluation.json y estructura de `docs/semana 13`), mantuve la suite E2E del flujo crítico offline-captura-recarga-sincronización y documenté la reproducibilidad en el README.
 - **Decisión técnica que puedo explicar:** mantuve el E2E existente porque ya cubre los criterios observables de aceptación (persistencia offline, sincronización idempotente y rechazo de cámara). Prioricé la integración del kit oficial y la reproducibilidad sobre agregar casos nuevos sin poder validarlos en este entorno.
 - **Prueba ejecutada y resultado:** ejecuté personalmente desde PowerShell:
