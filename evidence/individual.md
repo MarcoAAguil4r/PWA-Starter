@@ -376,3 +376,18 @@ Este PR no implementa E2E ni CI; solo deja documentados los comportamientos que 
 - **Cambio que puedo defender en vivo:** puedo recorrer la recuperación automática por `online`, la alternativa manual **Sincronizar pendientes**, y el diagnóstico de service worker, caché e IndexedDB.
 - **Uso de IA:** utilicé Codex para inspección, ejecución y redacción; revisé el contenido y los resultados. La revisión final de los documentos queda a mi cargo.
 
+## Semana 13
+### Dulce Acevedo Miguel - Integrante 3
+
+- **Matrícula:** `3523110484`.
+- **Rama y SHA evaluado:** `semana-13/dulce-e2e-ci` (se actualizará con el commit final de esta integración).
+- **Contribución concreta:** integré el paquete oficial de Semana 13 (workflow de GitHub Actions, check público, evaluation.json y estructura de `docs/semana 13`), mantuve la suite E2E del flujo crítico offline-captura-recarga-sincronización y documenté la reproducibilidad en el README.
+- **Decisión técnica que puedo explicar:** mantuve el E2E existente porque ya cubre los criterios observables de aceptación (persistencia offline, sincronización idempotente y rechazo de cámara). Prioricé la integración del kit oficial y la reproducibilidad sobre agregar casos nuevos sin poder validarlos en este entorno.
+- **Prueba ejecutada y resultado:** ejecuté personalmente desde PowerShell:
+  - `npm.cmd test` → todas las suites en PASS
+  - `npm.cmd run build` → Compiled successfully
+  - `npm.cmd run test:e2e` → 2 passed (11.4s)
+  - `npm.cmd run verify` → Verificación técnica: pass
+- **Limitación o fallo diagnosticado:** el check de Semana 9 intenta usar `rg` (ripgrep), que no está instalado por defecto en Windows; el resto de la verificación pasó correctamente. El workflow de Semana 13 queda listo para ejecutarse en GitHub Actions.
+- **Cambio que podría defender o modificar en vivo:** puedo explicar y ajustar el workflow de feedback, la conexión del check público y la sección de reproducibilidad del README sin alterar el alcance de la release.
+- **Uso declarado de IA:** utilicé asistencia de IA para organizar los pasos de integración del kit oficial, revisar la estructura de archivos y redactar la evidencia. Validé manualmente los resultados de las pruebas y el contenido de los archivos añadidos.
