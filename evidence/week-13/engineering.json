@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "assignment": "w13-integrated-release",
+  "releaseTag": "week-13-final",
+  "repository": "https://github.com/MarcoAAguil4r/PWA-Starter",
+  "integratedCommit": "e735b6d041466407f07aa101a5586b306532e8a2",
+  "teamDecision": {
+    "summary": "Integrar los componentes acumulados en una PWA candidata con datos sintéticos y aceptar solo comportamiento ejecutable.",
+    "architecture": "Next.js conserva SSR/CSR según el caso; el service worker proporciona recuperación offline; IndexedDB conserva inspecciones y cola; el transporte HTTP sintético demuestra idempotencia.",
+    "tradeoffs": [
+      "IndexedDB y caché mejoran recuperación offline, pero no son cifrado ni una base institucional.",
+      "El endpoint sintético permite reproducibilidad sin servicios privados, pero pierde estado al reiniciar el proceso.",
+      "Los navegadores Edge/Chrome locales permiten E2E real, mientras CI de GitHub puede requerir instalación o confirmación externa.",
+      "La verificación automática se limita a estructura, pruebas y build; autenticación, TLS, CSP y despliegue necesitan controles adicionales."
+    ]
+  },
+  "criticalPath": [
+    "Abrir /inspecciones",
+    "Capturar una inspección sintética",
+    "Persistir registro y operación en IndexedDB",
+    "Recargar con red desconectada",
+    "Recuperar conectividad",
+    "Sincronizar una operación idempotente",
+    "Confirmar estado synced"
+  ],
+  "limits": [
+    "No hay autenticación ni autorización institucional.",
+    "No se utilizan PII ni datos reales.",
+    "No se certifica disponibilidad de producción.",
+    "No se afirma cobertura de Core Web Vitals mediante medición HTTP."
+  ],
+  "verification": {
+    "npmCi": "pass",
+    "npmTest": "pass",
+    "npmRunBuild": "pass",
+    "npmRunTestE2e": "pass",
+    "npmRunVerify": "pass",
+    "publicCheck": "pass",
+    "bashDirect": "unavailable-on-windows; equivalent verification used"
+  },
+  "aiPolicy": {
+    "declared": true,
+    "tools": [
+      "GitHub Copilot",
+      "Codex"
+    ],
+    "validation": "Los integrantes revisaron manualmente cambios, compararon resultados con el código y no transformaron resultados bloqueados en aprobación."
+  }
+}

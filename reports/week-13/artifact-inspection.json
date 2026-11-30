@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "assignment": "w13-integrated-release",
+  "inspectedAt": "2026-11-30T05:13:43.980Z",
+  "artifact": {
+    "name": "PWA de inspecciones de laboratorio - release candidate",
+    "candidate": "week-13-candidate",
+    "tag": "week-13-final",
+    "channel": "academic-github-release",
+    "format": "source repository"
+  },
+  "integrity": {
+    "algorithm": "SHA-256",
+    "checksumFile": "release/checksums.txt",
+    "status": "generated",
+    "cleanInstall": true,
+    "lockfile": "package-lock.json"
+  },
+  "provenance": {
+    "repository": "MarcoAAguil4r/PWA-Starter",
+    "repositoryUrl": "https://github.com/MarcoAAguil4r/PWA-Starter",
+    "branch": "main",
+    "integratedCommit": "e735b6d041466407f07aa101a5586b306532e8a2",
+    "memberCommits": [
+      "5960797f457cf172310e86a1147d9774d910452f",
+      "3b41a8b48031fbc6ee0bff58e47a24fc9e58bc62",
+      "a773171a3d71019eebac35c83eb7f80b26ca2591"
+    ],
+    "dataClassification": "synthetic-only"
+  },
+  "distribution": {
+    "channel": "GitHub repository",
+    "publicArtifact": true,
+    "installation": "npm ci --ignore-scripts --no-audit --no-fund",
+    "requirements": {
+      "node": ">=22.18.0",
+      "npm": ">=10.0.0"
+    },
+    "browser": "Edge or Chrome with a local Playwright-compatible installation",
+    "limitations": [
+      "No production deployment",
+      "No production authentication or authorization",
+      "Synthetic transport state is process-local",
+      "IndexedDB is not encrypted"
+    ]
+  },
+  "inspection": {
+    "npmCi": "pass",
+    "npmTest": "pass",
+    "npmRunBuild": "pass",
+    "npmRunTestE2e": "pass",
+    "npmRunVerify": "pass",
+    "publicCheck": "pass",
+    "endToEndTests": 2,
+    "bashDirectWindows": "unavailable",
+    "equivalentVerification": "npm run verify"
+  },
+  "status": "ready-to-tag-final"
+}

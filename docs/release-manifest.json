@@ -111,7 +111,12 @@
     "docs/runbook.md",
     "tests/e2e/",
     "README.md",
-    "evidence/individual.md"
+    "evidence/individual.md",
+    "release/release-dossier.md",
+    "release/checksums.txt",
+    "reports/week-13/artifact-inspection.json",
+    "evidence/week-13/engineering.json",
+    "evidence/week-13/individual.json"
   ],
   "limitations": [
     "The synthetic sync server retains state only for the lifetime of the Next.js process.",

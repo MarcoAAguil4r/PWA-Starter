@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "assignment": "w13-integrated-release",
+  "members": [
+    {
+      "name": "Marco Antonio Aguilar Castillo",
+      "role": "Integrante 1 - release y aceptación",
+      "branch": "wee13-Marco",
+      "evaluatedCommit": "5960797f457cf172310e86a1147d9774d910452f",
+      "contribution": "Creé docs/release-manifest.json y docs/acceptance.md con componentes integrados, flujo crítico, datos sintéticos, verificación y límites.",
+      "technicalDecision": "El manifiesto distingue estado candidato de aprobación y evita convertir archivos presentes en evidencia de funcionamiento.",
+      "tests": [
+        "node JSON.parse validation - pass",
+        "npm ci - pass",
+        "npm test - pass",
+        "npm run build - pass",
+        "make verify - pass"
+      ],
+      "limitation": "Los límites de despliegue, autenticación y persistencia externa quedan documentados y no se presentan como resueltos.",
+      "liveDefense": "Puede explicar el manifiesto, el flujo crítico y la trazabilidad de aceptación.",
+      "ai": {
+        "tool": "GitHub Copilot",
+        "purpose": "Analizar el paquete, ordenar archivos y redactar manifiesto y aceptación.",
+        "validation": "Revisión manual, validación JSON y ejecución de pruebas."
+      }
+    },
+    {
+      "name": "David Aguilar Rodríguez",
+      "role": "Integrante 2 - incidente y recuperación",
+      "branch": "week-13/incident-runbook-david",
+      "evaluatedCommit": "3b41a8b48031fbc6ee0bff58e47a24fc9e58bc62",
+      "contribution": "Documenté docs/incident-drill.md y docs/runbook.md para el simulacro offline, recuperación, caché e IndexedDB.",
+      "technicalDecision": "Preservar inspecciones pending y claves idempotentes antes de limpiar datos, y separar contrato implementado de evidencia observada.",
+      "tests": [
+        "npm run test:e2e - pass, 2 tests",
+        "npm run build - pass",
+        "npm test - pass",
+        "npm run verify - pass"
+      ],
+      "limitation": "Un antecedente Windows anterior tuvo EPERM; no se determinó la causa. No certifica despliegue o aceptación institucional.",
+      "liveDefense": "Puede explicar conservación de datos pending, diagnóstico IndexedDB/caché y recuperación automática o manual.",
+      "ai": {
+        "tool": "Codex",
+        "purpose": "Inspeccionar el flujo, ejecutar verificaciones y redactar documentación.",
+        "validation": "Revisión manual de resultados y documentos."
+      }
+    },
+    {
+      "name": "Dulce Acevedo Miguel",
+      "role": "Integrante 3 - pruebas, CI y reproducibilidad",
+      "branch": "semana-13/dulce-e2e-ci",
+      "evaluatedCommit": "a773171a3d71019eebac35c83eb7f80b26ca2591",
+      "contribution": "Integré el workflow de GitHub Actions, el check público, evaluation.json, la estructura Semana 13 y mantuve el flujo E2E crítico.",
+      "technicalDecision": "Prioricé mantener E2E existentes que cubren persistencia offline, recarga, idempotencia y rechazo de cámara sobre casos nuevos no medibles.",
+      "tests": [
+        "npm ci - pass",
+        "npm test - pass",
+        "npm run build - pass",
+        "npm run test:e2e - pass, 2 tests",
+        "npm run verify - pass"
+      ],
+      "limitation": "La ejecución remota de GitHub Actions queda confirmada solo por el workflow disponible y una ejecución real posterior.",
+      "liveDefense": "Puede explicar y ajustar el workflow, check público y reproducibilidad sin cambiar el alcance.",
+      "ai": {
+        "tool": "Asistencia de IA declarada",
+        "purpose": "Organizar integración del kit oficial, revisar estructura y redactar evidencia.",
+        "validation": "Validación manual de archivos y resultados."
+      }
+    }
+  ]
+}

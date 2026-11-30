@@ -21,6 +21,8 @@ Cada carpeta semanal conserva el contrato, la rúbrica y la evidencia de esa ent
 - [Semana 9: seguridad y privacidad](semana%209/README.md)
 - [Repartición de trabajo y estructura de Semana 9](semana%209/PLAN-DE-TRABAJO.md)
 - [Entrega final de Semana 9](semana%209/ENTREGA-FINAL.md)
+- [Semana 13: release candidata integrada](semana%2013/README.md)
+- [Repartición de trabajo y estructura de Semana 13](semana%2013/PLAN-DE-TRABAJO.md)
 
 Los workflows que GitHub ejecuta deben estar directamente en `.github/workflows/` desde la raíz. Las copias bajo `docs/semana N/.github/workflows/` pertenecen al paquete de actividad y no se ejecutan desde esa ubicación.
 
